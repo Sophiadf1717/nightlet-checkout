@@ -79,4 +79,4 @@ h2 b{font-weight:700}
 .thanks .panel{padding:8px 24px 40px;display:flex;flex-direction:column;gap:16px}
 .thanks .preview{align-self:flex-end;max-width:85%;background:var(--imsg);color:#fff;padding:10px 15px;border-radius:20px 20px 5px 20px;font-family:-apple-system,"SF Pro Text",system-ui,sans-serif;font-size:17px;line-height:1.3}
 .thanks .hint{font-family:"Ysabeau SC",serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--muted);text-align:right}
-.state{display:none}.state.on{display:flex}
+.thanks .panel.state{display:none}.thanks .panel.state.on{display:flex}
