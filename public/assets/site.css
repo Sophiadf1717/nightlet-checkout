@@ -13,7 +13,7 @@ img{display:block;max-width:100%}
 .hero .scrim{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(to bottom,rgba(20,20,20,0) 0%,rgba(20,20,20,.62) 45%,#141414 100%)}
 .top{position:absolute;top:22px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:center}
 .brand{font-family:"Ysabeau SC",serif;font-weight:300;font-size:22px;letter-spacing:.14em;color:#fff}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-family:"Ysabeau SC",serif;font-weight:600;font-size:13px;color:#fff;letter-spacing:.08em}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:0;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-family:"Ysabeau SC",serif;font-weight:600;font-size:13px;color:#fff;letter-spacing:.08em}
 .pill svg{flex:none}
 .hero .copy{position:absolute;left:24px;right:24px;bottom:28px;display:flex;flex-direction:column;gap:16px}
 .hero .copy .small{display:flex;flex-direction:column;gap:4px}
@@ -30,7 +30,7 @@ h1 span{display:block;font-weight:300}
 .card .name{font-family:"Ysabeau SC",serif;font-size:19px;text-transform:capitalize;letter-spacing:.12em;font-weight:600}
 .price{font-family:"Ysabeau SC",serif;font-size:46px;font-weight:600;letter-spacing:.02em;margin:4px 0 2px}
 .price small{font-size:13px;color:var(--muted);font-weight:300;letter-spacing:.08em;margin-left:6px;text-transform:uppercase}
-.where{display:flex;align-items:center;gap:8px;color:#cfe3ff;font-size:18px;margin-bottom:6px}
+.where{display:flex;align-items:center;gap:8px;color:#fff;font-size:18px;margin-bottom:6px}
 .inc{list-style:none;margin-top:12px;display:grid;gap:10px}
 .inc li{display:flex;align-items:center;gap:14px;font-size:19px;line-height:1.2}
 .ring{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #7a746e;display:flex;align-items:center;justify-content:center;color:#e9e4dc}
