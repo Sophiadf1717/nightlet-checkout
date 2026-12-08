@@ -11,7 +11,8 @@ window.NL = {
   LANG: "en",
   MARKETING_CONSENT: true,   // steuert, ob fbclid/_fbp/_fbc an Nightlet gehen (siehe README)
   CAMPAIGNS: {
-    "love-timing": "73733557-a7b5-4791-bcbb-cfe0ddbdb7b6"
+    "love-timing":         "73733557-a7b5-4791-bcbb-cfe0ddbdb7b6",
+    "compatibility-check": "30142ffe-0081-4796-9c4f-0edb74ac85f6"
   },
 
   PRODUCTS: {

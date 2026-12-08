@@ -58,6 +58,10 @@ Produkte mit einer Kampagnen-ID in `public/assets/config.js` (`CAMPAIGNS`) laufe
   werden und ob `marketingConsent: true` gesetzt wird. Ohne Consent-Banner auf der Seite ist
   das eine bewusste Entscheidung des Teams; für EU-Traffic braucht es vorher ein Banner.
 
-Aktuell belegt: `love-timing` → `73733557-a7b5-4791-bcbb-cfe0ddbdb7b6`.
-`read-him` und `compatibility-check` laufen weiter über die eigene Stripe-Funktion, bis
-Nightlet auch dafür Kampagnen anlegt.
+Aktuell belegt:
+
+- `love-timing` → `73733557-a7b5-4791-bcbb-cfe0ddbdb7b6`
+- `compatibility-check` → `30142ffe-0081-4796-9c4f-0edb74ac85f6`
+
+`read-him` läuft weiter über die eigene Stripe-Funktion, bis Nightlet auch dafür eine
+Kampagne anlegt.
