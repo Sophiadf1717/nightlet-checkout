@@ -13,7 +13,7 @@ img{display:block;max-width:100%}
 .hero .scrim{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(to bottom,rgba(20,20,20,0) 0%,rgba(20,20,20,.62) 45%,#141414 100%)}
 .top{position:absolute;top:22px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:center}
 .brand{font-family:"Ysabeau SC",serif;font-weight:300;font-size:22px;letter-spacing:.14em;color:#fff}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:0;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-family:"Ysabeau SC",serif;font-weight:600;font-size:13px;color:#fff;letter-spacing:.08em}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:8px;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-family:"Ysabeau SC",serif;font-weight:600;font-size:13px;color:#fff;letter-spacing:.08em}
 .pill svg{flex:none}
 .hero .copy{position:absolute;left:24px;right:24px;bottom:28px;display:flex;flex-direction:column;gap:16px}
 .hero .copy .small{display:flex;flex-direction:column;gap:4px}
