@@ -31,9 +31,12 @@ Mit Test-Key auf eine Landingpage gehen, Button drücken, Stripe-Testkarte `4242
   - einer zufälligen, natürlichen Eröffnungsnachricht (z. B. „Hey Nightlet… read him for me 🌙“) in `metadata.imessage_text`,
   - Meta-Attribution (`fbclid`, `_fbp`, `_fbc`, UTM-Parameter) in den Metadaten.
 - **Danke-Seite** → `GET /api/session` (Function `session-status`): prüft, ob bezahlt wurde, und gibt Produkt, Betrag und Eröffnungsnachricht zurück (keine E-Mail, keine Telefonnummer).
-- **Meta Pixel**: `PageView` + `ViewContent` auf der Landingpage, `InitiateCheckout` beim Button, `Purchase` erst nach bestätigter Zahlung, einmal pro Session, mit `eventID` = Session-ID (für späteres Deduplizieren mit der Conversions API).
+- **Meta Pixel**: `PageView` + `ViewContent` auf der Landingpage, `InitiateCheckout` beim Button. Auf der Danke-Seite nur `PageView` (setzt `_fbp`/`_fbc`). **Kein Browser-`Purchase`** — `Purchase` kommt serverseitig über die Conversions API, damit nichts doppelt gezählt wird.
 
 ## Für Johannes (Backend)
 
 - Zuordnung iMessage ↔ Kauf: Telefonnummer aus der Checkout Session (`customer_details.phone`) + Wortlaut aus `metadata.imessage_text` + Zeitpunkt.
-- Empfehlung: Stripe-Webhook `checkout.session.completed` → Kauf speichern und serverseitig per Meta Conversions API als `Purchase` melden (gleiche `event_id` = Session-ID wie der Pixel, dann zählt Meta nur einmal).
+- Stripe-Webhook `checkout.session.completed` → Kauf speichern und serverseitig per Meta Conversions API als `Purchase` melden. Die Seite feuert bewusst keinen Pixel-`Purchase`, die `event_id` kann also frei gewählt werden (z. B. die Zahlungs-ID).
+- Attribution für die Conversions API liegt in den Metadaten der Checkout Session: `fbclid`, `fbp`, `fbc`, `utm_*`, `landing_page`.
+- `event_source_url`: die Landingpage-URL aus `metadata.landing_page`. Steht unter „Traffic permissions“ des Datensatzes eine Allow-Liste, muss `nightlet-checkout.netlify.app` (bzw. die spätere Domain) darin stehen.
+- Pixel-/Dataset-ID: `1677007814153494` (in `public/assets/config.js`). Access Token wird in Events Manager → Settings → Conversions API erzeugt und liegt im 1Password, nicht im Repo.
