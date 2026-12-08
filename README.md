@@ -40,3 +40,24 @@ Mit Test-Key auf eine Landingpage gehen, Button drücken, Stripe-Testkarte `4242
 - Attribution für die Conversions API liegt in den Metadaten der Checkout Session: `fbclid`, `fbp`, `fbc`, `utm_*`, `landing_page`.
 - `event_source_url`: die Landingpage-URL aus `metadata.landing_page`. Steht unter „Traffic permissions“ des Datensatzes eine Allow-Liste, muss `nightlet-checkout.netlify.app` (bzw. die spätere Domain) darin stehen.
 - Pixel-/Dataset-ID: `1677007814153494` (in `public/assets/config.js`). Access Token wird in Events Manager → Settings → Conversions API erzeugt und liegt im 1Password, nicht im Repo.
+
+## Nightlet-Backend (Kampagnen)
+
+Produkte mit einer Kampagnen-ID in `public/assets/config.js` (`CAMPAIGNS`) laufen über
+`https://api2.client.nightlet.ai` statt über die eigene Stripe-Funktion:
+
+- Kauf-Button → `POST /landing/campaigns/{campaignId}/checkout` mit `successUrl`
+  (`/thanks/?p=<produkt>`, Nightlet hängt `session_id` an), `cancelUrl`, `pageUrl`,
+  `language`, `visitor` und `marketingConsent`.
+- Danke-Seite → `POST /landing/campaigns/{campaignId}/purchase` mit `{ sessionId }`.
+  Bei `status: open` wird bis zu 5-mal im Abstand von 2 Sekunden nachgefragt; bei `paid`
+  zeigt die Seite Text und Link der Nachricht, die den Kauf übergibt (unverändert, der Code
+  am Ende gehört dazu). `claimed`, `expired`, `failed` bekommen jeweils einen eigenen Text.
+- Nightlet meldet den Kauf selbst an die Meta Conversions API. Die Seite feuert kein Purchase.
+- `MARKETING_CONSENT` in `config.js` steuert, ob `fbclid`, `_fbp` und `_fbc` mitgeschickt
+  werden und ob `marketingConsent: true` gesetzt wird. Ohne Consent-Banner auf der Seite ist
+  das eine bewusste Entscheidung des Teams; für EU-Traffic braucht es vorher ein Banner.
+
+Aktuell belegt: `love-timing` → `73733557-a7b5-4791-bcbb-cfe0ddbdb7b6`.
+`read-him` und `compatibility-check` laufen weiter über die eigene Stripe-Funktion, bis
+Nightlet auch dafür Kampagnen anlegt.

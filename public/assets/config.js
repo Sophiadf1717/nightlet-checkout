@@ -1,10 +1,19 @@
 /* ===== Nightlet Checkout – Einstellungen =====
-   Nur diesen Block anpassen. Keine geheimen Schlüssel hier eintragen:
-   Stripe-Keys gehören in die Netlify-Umgebungsvariablen (siehe README). */
+   Nur diesen Block anpassen. Keine geheimen Schlüssel hier eintragen. */
 window.NL = {
   PIXEL_ID: "1677007814153494",
-  SMS_TARGET: "",            // iMessage-Nummer oder Apple-ID von Nightlet (gleich wie auf astro.nightlet.com)
+  SMS_TARGET: "",            // nur noch für Produkte ohne Nightlet-Kampagne (alter Weg)
   CURRENCY: "USD",
+
+  // Nightlet-Backend: Produkte mit einer Kampagnen-ID laufen über api2.client.nightlet.ai,
+  // alle anderen weiter über die eigene Netlify-Funktion mit Stripe.
+  API: "https://api2.client.nightlet.ai",
+  LANG: "en",
+  MARKETING_CONSENT: true,   // steuert, ob fbclid/_fbp/_fbc an Nightlet gehen (siehe README)
+  CAMPAIGNS: {
+    "love-timing": "73733557-a7b5-4791-bcbb-cfe0ddbdb7b6"
+  },
+
   PRODUCTS: {
     "read-him":            { name: "Read Him",            price: 3.99 },
     "compatibility-check": { name: "Compatibility Check", price: 9.99 },

@@ -1,4 +1,6 @@
-/* Thank-you page: confirms the Stripe payment and opens iMessage without a code. Purchase is sent server-side (CAPI). */
+/* Thank-you page: confirms the payment and shows the message that hands the purchase over.
+   Products with a Nightlet campaign id ask the Nightlet backend, the others ask our own
+   Netlify function. Purchase is never fired here; Nightlet reports it server-side (CAPI). */
 (function () {
   var C = window.NL || {};
   var HERO = {
@@ -19,34 +21,81 @@
   document,'script','https://connect.facebook.net/en_US/fbevents.js');
   if (C.PIXEL_ID) { fbq('init', C.PIXEL_ID); fbq('track', 'PageView'); }
 
-  var id = new URLSearchParams(location.search).get('session_id') || '';
-  if (!id) { $('h1a').textContent = 'Nothing to show here.'; $('h1b').textContent = 'Start from a reading page.'; show('unpaid'); return; }
+  var qs = new URLSearchParams(location.search);
+  var id = qs.get('session_id') || '';
+  var product = qs.get('p') || '';
+  var campaign = (C.CAMPAIGNS || {})[product] || '';
 
+  function hero(key) {
+    if (key && HERO[key]) { $('heroImg').src = HERO[key][0]; $('heroImg').style.objectPosition = HERO[key][1]; }
+  }
+  function name(key) { return ((C.PRODUCTS || {})[key] || {}).name || ''; }
+
+  function paid(text, link) {
+    $('h1a').textContent = "You're in.";
+    $('h1b').textContent = 'Now text us.';
+    $('preview').textContent = text;
+    $('open').href = link;
+    show('paid');
+  }
+  function unpaid(a, b, back) {
+    $('h1a').textContent = a;
+    $('h1b').textContent = b;
+    if (back) $('back').href = back;
+    show('unpaid');
+  }
+  function stillWorking() {
+    unpaid('Almost there.', 'Reload this page in a moment.', product ? '/' + product + '/' : '/');
+  }
+
+  if (!id) { unpaid('Nothing to show here.', 'Start from a reading page.'); return; }
+
+  hero(product);
+  if (product && name(product)) $('prod').textContent = name(product);
+
+  // --- Nightlet backend (campaigns)
+  if (campaign) {
+    var tries = 0;
+    (function ask() {
+      fetch(C.API + '/landing/campaigns/' + campaign + '/purchase', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sessionId: id })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          var d = res.data || {};
+          if (d.status === 'open') {
+            if (++tries < 5) { setTimeout(ask, 2000); return; }
+            stillWorking(); return;
+          }
+          if (d.status === 'paid') {
+            var list = d.messages || [];
+            var m = list.filter(function (x) { return x.language === (C.LANG || 'en'); })[0] || list[0];
+            if (m) { paid(m.text, m.link || sms(m.text)); return; }
+            stillWorking(); return;
+          }
+          if (d.status === 'claimed') { unpaid('Already claimed.', 'That message has been used. Check your iMessage.', product ? '/' + product + '/' : '/'); return; }
+          if (d.status === 'expired') { unpaid('Not quite.', 'Nothing was charged.', product ? '/' + product + '/' : '/'); return; }
+          if (d.status === 'failed') { unpaid('Something went wrong.', 'Your payment is being refunded.', product ? '/' + product + '/' : '/'); return; }
+          stillWorking();
+        })
+        .catch(function () { stillWorking(); });
+    })();
+    return;
+  }
+
+  // --- Own Stripe function (read-him, compatibility-check)
   fetch('/api/session?session_id=' + encodeURIComponent(id))
     .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
     .then(function (res) {
       var d = res.d || {};
       if (!res.ok) throw new Error(d.error || 'error');
-      if (d.product && HERO[d.product]) { $('heroImg').src = HERO[d.product][0]; $('heroImg').style.objectPosition = HERO[d.product][1]; }
+      hero(d.product);
       if (d.name) $('prod').textContent = d.name;
-      if (!d.paid) {
-        $('h1a').textContent = 'Not quite.'; $('h1b').textContent = 'Nothing was charged.';
-        if (d.product) $('back').href = '/' + d.product + '/';
-        show('unpaid'); return;
-      }
-      $('h1a').textContent = "You're in.";
-      $('h1b').textContent = 'Now text us.';
-      $('preview').textContent = d.message;
-      $('open').href = sms(d.message);
-      show('paid');
-      // No browser Purchase here on purpose: the backend sends Purchase through the Conversions API.
-      // A pixel Purchase would only deduplicate against an identical event_id, so it would double-count.
+      if (!d.paid) { unpaid('Not quite.', 'Nothing was charged.', d.product ? '/' + d.product + '/' : '/'); return; }
+      paid(d.message, sms(d.message));
     })
     .catch(function () {
-      $('h1a').textContent = 'Almost there.';
-      $('h1b').textContent = 'We could not confirm it yet.';
-      $('preview').textContent = 'Hey Nightlet, I just paid 🌙';
-      $('open').href = sms('Hey Nightlet, I just paid 🌙');
-      show('paid');
+      paid('Hey Nightlet, I just paid 🌙', sms('Hey Nightlet, I just paid 🌙'));
     });
 })();
