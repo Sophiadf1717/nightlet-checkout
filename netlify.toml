@@ -5,27 +5,7 @@
 [functions]
   node_bundler = "esbuild"
 
-# One subdomain per product: the root of each shows its own page.
-# Only the root is rewritten, so /assets/*, /thanks/ and /api/* still resolve normally.
-[[redirects]]
-  from = "https://readhim.nightlet.com/"
-  to = "/read-him/"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "https://compatibility.nightlet.com/"
-  to = "/compatibility-check/"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "https://lovetiming.nightlet.com/"
-  to = "/love-timing/"
-  status = 200
-  force = true
-
-# Fallback for the netlify.app address
+# Root goes to the first reading page
 [[redirects]]
   from = "/"
   to = "/read-him/"
