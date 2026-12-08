@@ -145,6 +145,8 @@ h2 b{font-weight:700}
   .qs{padding:84px 40px 16px}
   .qs h2{max-width:var(--wrap);margin:0 auto 12px;text-align:center}
   .qs .q{max-width:620px;margin-left:auto;margin-right:auto;text-align:center}
+  .qs .q h3,.qs .q p{text-wrap:balance}
+  .qs h2{text-wrap:balance}
   .q p{font-size:20px}
 
   .end{max-width:620px;margin:0 auto;padding:36px 24px 20px}
