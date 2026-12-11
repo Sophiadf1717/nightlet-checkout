@@ -41,16 +41,34 @@ h1 span{display:block;font-weight:300}
 .btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:20px 16px;border-radius:12px;background:var(--gold);color:var(--goldink);text-decoration:none;font-family:"Ysabeau SC",serif;font-size:17px;text-transform:uppercase;letter-spacing:.12em;font-weight:600;border:0;cursor:pointer;min-height:63px}
 .btn[disabled]{opacity:.6;cursor:progress}
 
-/* Warm glow so the button lifts off the dark page */
-.btn{box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 32px rgba(224,192,140,.22)}
+/* The button throws light onto the page. No ring, no outline - just bloom. */
+.btn{box-shadow:
+  0 12px 34px rgba(0,0,0,.5),
+  0 0 26px rgba(224,192,140,.5),
+  0 0 68px rgba(224,192,140,.34),
+  0 0 130px rgba(224,192,140,.18)}
 .offer .btn{animation:glow 3.6s ease-in-out infinite}
 @keyframes glow{
-  0%,100%{box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 30px rgba(224,192,140,.26)}
-  50%    {box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 56px rgba(224,192,140,.5)}
+  0%,100%{box-shadow:
+    0 12px 34px rgba(0,0,0,.5),
+    0 0 30px rgba(224,192,140,.6),
+    0 0 76px rgba(224,192,140,.42),
+    0 0 140px rgba(224,192,140,.22)}
+  50%{box-shadow:
+    0 12px 34px rgba(0,0,0,.5),
+    0 0 46px rgba(224,192,140,.9),
+    0 0 110px rgba(224,192,140,.62),
+    0 0 190px rgba(224,192,140,.36)}
 }
-@media (prefers-reduced-motion:reduce){.offer .btn{animation:none;box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 44px rgba(224,192,140,.36)}}
-.sticky .btn{box-shadow:0 0 22px rgba(224,192,140,.26)}
-.paper .btn{box-shadow:0 8px 22px rgba(0,0,0,.18)}
+@media (prefers-reduced-motion:reduce){
+  .offer .btn{animation:none;box-shadow:
+    0 12px 34px rgba(0,0,0,.5),
+    0 0 38px rgba(224,192,140,.75),
+    0 0 92px rgba(224,192,140,.5),
+    0 0 165px rgba(224,192,140,.28)}
+}
+/* On the bar the halo would smear across the blur, so it stays contained. */
+.sticky .btn{box-shadow:0 0 20px rgba(224,192,140,.42),0 0 44px rgba(224,192,140,.22)}
 
 /* The first button carries a sentence, so it needs a little more room on
    narrow phones than the short neutral labels do. */
