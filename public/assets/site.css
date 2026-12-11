@@ -10,12 +10,12 @@ img{display:block;max-width:100%}
 /* Hero */
 .hero{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden;background:#241a16}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero .scrim{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(20,20,20,.58) 0%,rgba(20,20,20,.14) 26%,rgba(20,20,20,.10) 46%,rgba(20,20,20,.70) 80%,#141414 100%)}
+.hero .scrim{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(20,20,20,.5) 0%,rgba(20,20,20,.1) 20%,rgba(20,20,20,.08) 40%,rgba(20,20,20,.5) 66%,rgba(20,20,20,.85) 86%,#141414 100%)}
 .top{position:absolute;top:22px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:center}
 .brand{font-family:"Ysabeau SC",serif;font-weight:300;font-size:22px;letter-spacing:.14em;color:#fff}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:8px;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-family:"Ysabeau SC",serif;font-weight:600;font-size:13px;color:#fff;letter-spacing:.08em}
 .pill svg{flex:none}
-.hero .copy{position:absolute;left:22px;right:22px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:clamp(92px,21vh,172px) 2px 34px;pointer-events:none}
+.hero .copy{position:absolute;left:22px;right:22px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;gap:18px;padding:0 2px 58px;pointer-events:none}
 .hero .copy .small{display:flex;flex-direction:column;gap:5px;align-items:center}
 .eyebrow{font-family:"Ysabeau SC",serif;font-size:15px;letter-spacing:.18em;font-weight:600;color:#e7e1d8;text-transform:capitalize}
 h1{font-family:"Ysabeau SC",serif;font-size:34px;line-height:1.1;letter-spacing:.06em;text-transform:capitalize;font-weight:300;color:#f1efec}
@@ -46,8 +46,8 @@ h1 span{display:block;font-weight:300}
 .pitch{display:flex;flex-direction:column}
 .pitch .offer{order:1}
 .pitch .band{order:2}
-.band{position:relative;height:250px;overflow:hidden;margin:26px 0 8px}
-.band.tall{height:300px}
+.band{position:relative;height:auto;aspect-ratio:4/5;max-height:min(620px,68vh);overflow:hidden;margin:26px 0 8px}
+.band.tall{aspect-ratio:4/5;max-height:min(680px,72vh)}
 .band img{width:100%;height:100%;object-fit:cover}
 
 /* How it works */
@@ -113,7 +113,6 @@ body.has-sticky .disc{padding-bottom:104px}
   .col{max-width:none}
   .offer,.dark,.qs,.end,.more,.foot{max-width:560px;margin-left:auto;margin-right:auto}
   .paper h2,.paper .steps{max-width:512px;margin-left:auto;margin-right:auto}
-  .band{height:clamp(260px,42vh,420px)}
 }
 
 /* Former price. Only rendered where one actually existed. */
@@ -200,9 +199,9 @@ body.has-sticky .disc{padding-bottom:104px}
     display:grid;grid-template-columns:1fr 1fr;align-items:center;
     column-gap:64px;max-width:var(--wrap);margin:0 auto;padding:8px 40px 84px
   }
-  .band{order:1;width:100%;max-width:none;margin:0;height:auto;aspect-ratio:4/5;border-radius:16px}
+  .band{order:1;width:100%;max-width:none;margin:0;height:auto;aspect-ratio:4/5;max-height:none;border-radius:16px}
   .proof{padding-top:28px}
-  .band.tall{height:auto;aspect-ratio:4/5}
+  .band.tall{height:auto;aspect-ratio:4/5;max-height:none}
   .offer{order:2}
 
   /* Mirror + proof */
