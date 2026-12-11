@@ -107,6 +107,11 @@ h2 b{font-weight:700}
 .sticky .btn{min-height:54px;padding:14px;font-size:16px;border-radius:10px}
 body.has-sticky .disc{padding-bottom:104px}
 
+/* Former price. Only rendered where one actually existed. */
+.price s{color:#8b857e;font-size:.5em;font-weight:300;margin-right:11px;letter-spacing:.01em;text-decoration-thickness:1.5px;text-decoration-color:var(--goldsoft)}
+.promo s{opacity:.62;margin-right:5px;text-decoration-thickness:1.3px}
+.sp s{color:var(--muted);font-size:.6em;font-weight:300;margin-right:6px;text-decoration-thickness:1.3px}
+
 /* Promo bar - full width above everything */
 .promo{background:var(--gold);color:var(--goldink);text-align:center;padding:9px 14px;font-family:"Ysabeau SC",serif;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;line-height:1.3}
 
