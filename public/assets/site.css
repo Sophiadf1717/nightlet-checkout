@@ -41,12 +41,12 @@ h1 span{display:block;font-weight:300}
 .err.on{display:block}
 
 .pitch{display:contents}
-.band{position:relative;height:290px;overflow:hidden}
-.band.tall{height:350px}
+.band{position:relative;height:250px;overflow:hidden}
+.band.tall{height:300px}
 .band img{width:100%;height:100%;object-fit:cover}
 
 /* How it works */
-.paper{background:var(--paper);color:var(--paperink);padding:36px 24px 40px}
+.paper{background:var(--paper);color:var(--paperink);padding:32px 24px 34px}
 h2{font-family:"Ysabeau SC",serif;font-size:34px;letter-spacing:.06em;text-transform:capitalize;font-weight:300;margin-bottom:22px}
 h2 b{font-weight:700}
 .steps{list-style:none;display:grid;gap:20px}
@@ -67,7 +67,7 @@ h2 b{font-weight:700}
 .cap{font-family:"Ysabeau SC",serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--muted);margin:12px 0 0}
 
 /* Questions */
-.qs{padding:38px 24px 8px}
+.qs{padding:32px 24px 8px}
 .qs h2{font-weight:600;margin-bottom:0}
 .q{border-top:1px solid #3a3734;padding:17px 0}
 .q h3{font-family:"Ysabeau SC",serif;font-size:16px;text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:6px}
@@ -77,8 +77,10 @@ h2 b{font-weight:700}
 
 /* Mirror - names her situation back to her, before any price */
 .mirror{padding:36px 24px 28px;display:flex;flex-direction:column;gap:3px}
-.mirror p{font-family:"Ysabeau SC",serif;font-size:28px;line-height:1.17;font-weight:300;color:#8b857e;letter-spacing:.035em;text-wrap:balance}
-.mirror .turn{font-weight:600;color:#f1efec;font-size:31px;letter-spacing:.045em;margin-top:15px}
+.mirror p{font-family:"Ysabeau SC",serif;font-size:26px;line-height:1.2;font-weight:300;color:#8b857e;letter-spacing:.03em;white-space:nowrap}
+.mirror .turn{font-weight:600;color:#f1efec;font-size:30px;letter-spacing:.04em;margin-top:14px}
+
+@media (max-width:359px){.mirror p{font-size:23px;white-space:normal;text-wrap:balance}}
 
 /* Proof - the reading itself, moved above the offer */
 .proof{padding-top:4px}
