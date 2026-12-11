@@ -75,6 +75,30 @@ h2 b{font-weight:700}
 .end{padding:20px 24px 16px;display:flex;flex-direction:column;gap:16px}
 .disc{font-family:"Ysabeau SC",serif;color:#8f8a84;font-size:13px;line-height:1.45;padding:0 24px 40px}
 
+/* Mirror - names her situation back to her, before any price */
+.mirror{padding:40px 24px 30px;display:flex;flex-direction:column;gap:9px}
+.mirror p{font-family:"Ysabeau SC",serif;font-size:25px;line-height:1.26;font-weight:300;color:#c8c2ba;letter-spacing:.02em;text-wrap:balance}
+.mirror .turn{font-weight:600;color:#f1efec;font-size:27px;margin-top:14px}
+
+/* Proof - the reading itself, moved above the offer */
+.proof{padding-top:4px}
+.proof .lead{font-family:"Ysabeau SC",serif;font-size:14px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#e7e1d8;margin-bottom:16px}
+
+/* Price now sits under the list, not above it */
+.pricerow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--chipline);flex-wrap:wrap}
+.pricerow .price{margin:0;line-height:1}
+.pricerow .price small{display:block;margin:4px 0 0}
+.pricerow .where{margin:0;font-size:16px;color:var(--muted)}
+
+/* Sticky buy bar - the page is four screens long on a phone */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(20,20,20,.93);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid #332f2c;padding:10px 16px calc(10px + env(safe-area-inset-bottom));transform:translateY(115%);transition:transform .22s ease}
+.sticky.on{transform:none}
+.sin{display:flex;align-items:center;gap:14px;max-width:520px;margin:0 auto}
+.sp{font-family:"Ysabeau SC",serif;font-size:29px;font-weight:600;flex:none;line-height:1}
+.sp small{display:block;font-size:10px;color:var(--muted);font-weight:300;letter-spacing:.1em;margin-top:3px;text-transform:uppercase}
+.sticky .btn{min-height:54px;padding:14px;font-size:16px;border-radius:10px}
+body.has-sticky .disc{padding-bottom:104px}
+
 /* Thanks */
 .thanks .hero{height:min(560px,80vh);min-height:480px}
 .thanks .panel{padding:8px 24px 40px;display:flex;flex-direction:column;gap:16px}
@@ -125,6 +149,13 @@ h2 b{font-weight:700}
   .band{order:1;width:100%;max-width:none;margin:0;height:auto;aspect-ratio:4/5;border-radius:16px}
   .band.tall{height:auto;aspect-ratio:4/5}
   .offer{order:2}
+
+  /* Mirror + proof */
+  .mirror{max-width:780px;margin:0 auto;padding:80px 40px 60px;text-align:center;align-items:center;gap:6px}
+  .mirror p{font-size:30px}
+  .mirror .turn{font-size:35px;margin-top:20px}
+  .proof .lead{text-align:center;max-width:440px;margin:0 auto 18px}
+  .sticky{display:none!important}
 
   /* How it works */
   .paper{padding:84px 40px 92px}

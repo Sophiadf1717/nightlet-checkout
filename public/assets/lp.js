@@ -109,3 +109,36 @@
     });
   });
 })();
+
+/* Sticky buy bar.
+   The page runs about four screens on a phone and all paid traffic is iPhone,
+   so the price has to stay reachable once she has scrolled past the offer.
+   It hides whenever a real buy button is already on screen, to avoid two CTAs. */
+(function () {
+  var bar = document.getElementById('sticky');
+  if (!bar || !('IntersectionObserver' in window)) return;
+  var hero = document.querySelector('.hero');
+  var btns = [].slice.call(document.querySelectorAll('.offer [data-buy], .end [data-buy]'));
+  var shown = [], pastHero = false;
+
+  function update() {
+    var anyVisible = shown.indexOf(true) !== -1;
+    bar.classList.toggle('on', pastHero && !anyVisible);
+  }
+
+  document.body.classList.add('has-sticky');
+  bar.hidden = false;
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { shown[btns.indexOf(e.target)] = e.isIntersecting; });
+    update();
+  }, { rootMargin: '-8px 0px -80px 0px' });
+  btns.forEach(function (b) { io.observe(b); });
+
+  if (hero) {
+    new IntersectionObserver(function (e) {
+      pastHero = !e[0].isIntersecting;
+      update();
+    }, { threshold: 0 }).observe(hero);
+  }
+})();
