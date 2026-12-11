@@ -8,7 +8,7 @@ img{display:block;max-width:100%}
 .sc{font-variant:small-caps;letter-spacing:.12em;font-weight:600}
 
 /* Hero */
-.hero{position:relative;height:min(640px,92vh);min-height:560px;overflow:hidden;background:#241a16}
+.hero{position:relative;height:min(560px,80vh);min-height:470px;overflow:hidden;background:#241a16}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero .scrim{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(to bottom,rgba(20,20,20,0) 0%,rgba(20,20,20,.62) 45%,#141414 100%)}
 .top{position:absolute;top:22px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:center}
@@ -24,14 +24,14 @@ h1 span{display:block;font-weight:300}
 .sub{font-size:18px;line-height:1.21;color:#e6e1da}
 
 /* Offer */
-.offer{padding:20px 24px 40px;display:flex;flex-direction:column;gap:14px}
+.offer{padding:18px 24px 30px;display:flex;flex-direction:column;gap:13px}
 .label{font-family:"Ysabeau SC",serif;font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:#e7e1d8}
-.card{background:var(--chip);border:1px solid var(--chipline);border-radius:12px;padding:20px}
+.card{background:var(--chip);border:1px solid var(--chipline);border-radius:12px;padding:18px}
 .card .name{font-family:"Ysabeau SC",serif;font-size:19px;text-transform:capitalize;letter-spacing:.12em;font-weight:600}
 .price{font-family:"Ysabeau SC",serif;font-size:46px;font-weight:600;letter-spacing:.02em;margin:4px 0 2px}
 .price small{font-size:13px;color:var(--muted);font-weight:300;letter-spacing:.08em;margin-left:6px;text-transform:uppercase}
 .where{display:flex;align-items:center;gap:8px;color:#fff;font-size:18px;margin-bottom:6px}
-.inc{list-style:none;margin-top:12px;display:grid;gap:10px}
+.inc{list-style:none;margin-top:11px;display:grid;gap:9px}
 .inc li{display:flex;align-items:center;gap:14px;font-size:19px;line-height:1.2}
 .ring{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #7a746e;display:flex;align-items:center;justify-content:center;color:#e9e4dc}
 .btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:20px 16px;border-radius:14px;background:var(--blue);color:#fff;text-decoration:none;font-family:"Ysabeau SC",serif;font-size:17px;text-transform:uppercase;letter-spacing:.12em;font-weight:600;border:0;cursor:pointer;min-height:63px}
@@ -41,22 +41,22 @@ h1 span{display:block;font-weight:300}
 .err.on{display:block}
 
 .pitch{display:contents}
-.band{position:relative;height:380px;overflow:hidden}
-.band.tall{height:481px}
+.band{position:relative;height:290px;overflow:hidden}
+.band.tall{height:350px}
 .band img{width:100%;height:100%;object-fit:cover}
 
 /* How it works */
-.paper{background:var(--paper);color:var(--paperink);padding:44px 24px 48px}
-h2{font-family:"Ysabeau SC",serif;font-size:34px;letter-spacing:.06em;text-transform:capitalize;font-weight:300;margin-bottom:26px}
+.paper{background:var(--paper);color:var(--paperink);padding:36px 24px 40px}
+h2{font-family:"Ysabeau SC",serif;font-size:34px;letter-spacing:.06em;text-transform:capitalize;font-weight:300;margin-bottom:22px}
 h2 b{font-weight:700}
-.steps{list-style:none;display:grid;gap:26px}
+.steps{list-style:none;display:grid;gap:20px}
 .steps li{display:flex;gap:18px}
 .num{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #8d8984;display:flex;align-items:center;justify-content:center;font-family:"Josefin Sans",sans-serif;font-size:15px;font-weight:600}
 .steps h3{font-family:"Ysabeau SC",serif;font-size:16px;text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:2px}
 .steps p{font-size:19px;line-height:1.45}
 
 /* How it feels */
-.dark{padding:52px 24px 8px}
+.dark{padding:38px 24px 8px}
 .phone{border:1px solid #2c2c2e;border-radius:18px;overflow:hidden;background:#000}
 .phead{background:#1c1c1e;text-align:center;padding:14px 0 10px;font-family:-apple-system,"SF Pro Text",system-ui,sans-serif;font-size:14px}
 .pbody{padding:14px 12px 14px;display:flex;flex-direction:column;gap:8px;font-family:-apple-system,"SF Pro Text",system-ui,sans-serif}
@@ -67,25 +67,25 @@ h2 b{font-weight:700}
 .cap{font-family:"Ysabeau SC",serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--muted);margin:12px 0 0}
 
 /* Questions */
-.qs{padding:48px 24px 8px}
+.qs{padding:38px 24px 8px}
 .qs h2{font-weight:600;margin-bottom:0}
-.q{border-top:1px solid #3a3734;padding:22px 0}
+.q{border-top:1px solid #3a3734;padding:17px 0}
 .q h3{font-family:"Ysabeau SC",serif;font-size:16px;text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:6px}
 .q p{color:#cfcac3;font-size:19px;line-height:1.45}
 .end{padding:20px 24px 16px;display:flex;flex-direction:column;gap:16px}
-.disc{font-family:"Ysabeau SC",serif;color:#8f8a84;font-size:13px;line-height:1.45;padding:0 24px 40px}
+.disc{font-family:"Ysabeau SC",serif;color:#7d7872;font-size:12px;line-height:1.4;padding:0 24px 30px}
 
 /* Mirror - names her situation back to her, before any price */
-.mirror{padding:40px 24px 30px;display:flex;flex-direction:column;gap:9px}
-.mirror p{font-family:"Ysabeau SC",serif;font-size:25px;line-height:1.26;font-weight:300;color:#c8c2ba;letter-spacing:.02em;text-wrap:balance}
-.mirror .turn{font-weight:600;color:#f1efec;font-size:27px;margin-top:14px}
+.mirror{padding:36px 24px 28px;display:flex;flex-direction:column;gap:3px}
+.mirror p{font-family:"Ysabeau SC",serif;font-size:28px;line-height:1.17;font-weight:300;color:#8b857e;letter-spacing:.035em;text-wrap:balance}
+.mirror .turn{font-weight:600;color:#f1efec;font-size:31px;letter-spacing:.045em;margin-top:15px}
 
 /* Proof - the reading itself, moved above the offer */
 .proof{padding-top:4px}
-.proof .lead{font-family:"Ysabeau SC",serif;font-size:14px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#e7e1d8;margin-bottom:16px}
+.proof .lead{font-family:"Ysabeau SC",serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#9b958d;margin-bottom:13px}
 
 /* Price now sits under the list, not above it */
-.pricerow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--chipline);flex-wrap:wrap}
+.pricerow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--chipline);flex-wrap:wrap}
 .pricerow .price{margin:0;line-height:1}
 .pricerow .price small{display:block;margin:4px 0 0}
 .pricerow .where{margin:0;font-size:16px;color:var(--muted)}
@@ -151,9 +151,9 @@ body.has-sticky .disc{padding-bottom:104px}
   .offer{order:2}
 
   /* Mirror + proof */
-  .mirror{max-width:780px;margin:0 auto;padding:80px 40px 60px;text-align:center;align-items:center;gap:6px}
-  .mirror p{font-size:30px}
-  .mirror .turn{font-size:35px;margin-top:20px}
+  .mirror{max-width:780px;margin:0 auto;padding:68px 40px 48px;text-align:center;align-items:center;gap:4px}
+  .mirror p{font-size:34px}
+  .mirror .turn{font-size:38px;margin-top:20px}
   .proof .lead{text-align:center;max-width:440px;margin:0 auto 18px}
   .sticky{display:none!important}
 
