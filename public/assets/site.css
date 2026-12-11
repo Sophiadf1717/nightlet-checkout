@@ -46,12 +46,12 @@ h1 span{display:block;font-weight:300}
 .pitch{display:flex;flex-direction:column}
 .pitch .offer{order:1}
 .pitch .band{order:2}
-.band{position:relative;height:250px;overflow:hidden}
+.band{position:relative;height:250px;overflow:hidden;margin:26px 0 8px}
 .band.tall{height:300px}
 .band img{width:100%;height:100%;object-fit:cover}
 
 /* How it works */
-.paper{background:var(--paper);color:var(--paperink);padding:32px 24px 34px}
+.paper{background:var(--paper);color:var(--paperink);padding:44px 24px 46px;margin-top:30px}
 h2{font-family:"Ysabeau SC",serif;font-size:34px;letter-spacing:.06em;text-transform:capitalize;font-weight:300;margin-bottom:22px}
 h2 b{font-weight:700}
 .steps{list-style:none;display:grid;gap:20px}
@@ -61,18 +61,18 @@ h2 b{font-weight:700}
 .steps p{font-size:19px;line-height:1.45}
 
 /* How it feels */
-.dark{padding:38px 24px 8px}
+.dark{padding:38px 24px 14px}
 .phone{border:1px solid #2c2c2e;border-radius:18px;overflow:hidden;background:#000}
-.phead{background:#1c1c1e;text-align:center;padding:14px 0 10px;font-family:-apple-system,"SF Pro Text",system-ui,sans-serif;font-size:14px}
-.pbody{padding:14px 12px 14px;display:flex;flex-direction:column;gap:8px;font-family:-apple-system,"SF Pro Text",system-ui,sans-serif}
-.meta{text-align:center;color:#8e8e93;font-size:12px;line-height:1.3;margin-bottom:4px}.meta b{font-weight:600}
-.bub{max-width:82%;padding:9px 14px;border-radius:18px;font-size:16px;line-height:1.3}
+.phead{background:#1c1c1e;text-align:center;padding:14px 0 10px;font-family:-apple-system,"SF Pro Text",system-ui,sans-serif;font-size:14px;font-weight:600}
+.pbody{padding:16px 12px;display:flex;flex-direction:column;gap:8px;font-family:-apple-system,"SF Pro Text",system-ui,sans-serif;font-weight:400}
+.meta{text-align:center;color:#8e8e93;font-size:12px;line-height:1.3;margin-bottom:6px;font-weight:400}.meta b{font-weight:600}
+.bub{max-width:82%;padding:9px 14px;border-radius:18px;font-size:15.5px;line-height:1.34;font-weight:400;letter-spacing:.005em}
 .me{align-self:flex-end;background:var(--imsg);color:#fff}
 .nl{align-self:flex-start;background:#262628;color:#fff}
-.cap{font-family:"Ysabeau SC",serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--muted);margin:12px 0 0}
+.cap{font-family:"Ysabeau SC",serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--muted);margin:16px 0 0}
 
 /* Questions */
-.qs{padding:32px 24px 8px}
+.qs{padding:42px 24px 8px}
 .qs h2{font-weight:600;margin-bottom:0}
 .q{border-top:1px solid #3a3734;padding:17px 0}
 .q h3{font-family:"Ysabeau SC",serif;font-size:16px;text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:6px}
@@ -88,7 +88,7 @@ h2 b{font-weight:700}
 @media (max-width:359px){.mirror p{font-size:27px;white-space:normal}.mirror .turn{font-size:32px}}
 
 /* Proof - the reading itself, moved above the offer */
-.proof{padding-top:4px}
+.proof{padding-top:14px}
 .proof .lead{font-family:"Ysabeau SC",serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#9b958d;margin-bottom:13px}
 
 /* Price now sits under the list, not above it */
@@ -111,6 +111,8 @@ body.has-sticky .disc{padding-bottom:104px}
 .price s{color:#8b857e;font-size:.5em;font-weight:300;margin-right:11px;letter-spacing:.01em;text-decoration-thickness:1.5px;text-decoration-color:var(--goldsoft)}
 .promo s{opacity:.62;margin-right:5px;text-decoration-thickness:1.3px}
 .sp s{color:var(--muted);font-size:.6em;font-weight:300;margin-right:6px;text-decoration-thickness:1.3px}
+.btn s{opacity:.52;font-weight:300;margin-right:9px;text-decoration-thickness:1.5px}
+.mp s{display:block;font-size:.62em;font-weight:300;color:var(--muted);margin-bottom:1px;text-decoration-thickness:1.3px}
 
 /* Promo bar - full width above everything */
 .promo{background:var(--gold);color:var(--goldink);text-align:center;padding:9px 14px;font-family:"Ysabeau SC",serif;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;line-height:1.3}
@@ -128,7 +130,7 @@ body.has-sticky .disc{padding-bottom:104px}
 .trust svg{color:var(--goldsoft)}
 
 /* The other two readings */
-.more{padding:30px 24px 8px}
+.more{padding:42px 24px 8px}
 .more h2{font-size:27px;margin-bottom:14px}
 .mcards{display:grid;gap:11px}
 .mcard{display:flex;align-items:center;gap:14px;background:var(--chip);border:1px solid var(--chipline);border-radius:12px;padding:10px;text-decoration:none;color:inherit}
@@ -190,6 +192,7 @@ body.has-sticky .disc{padding-bottom:104px}
     column-gap:64px;max-width:var(--wrap);margin:0 auto;padding:8px 40px 84px
   }
   .band{order:1;width:100%;max-width:none;margin:0;height:auto;aspect-ratio:4/5;border-radius:16px}
+  .proof{padding-top:28px}
   .band.tall{height:auto;aspect-ratio:4/5}
   .offer{order:2}
 

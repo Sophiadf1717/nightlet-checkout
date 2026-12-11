@@ -66,7 +66,7 @@
 
   function fail(btn, label, old) {
     btn.disabled = false;
-    if (label) label.textContent = old;
+    if (label) label.innerHTML = old;
     if (err) { err.textContent = 'Checkout could not open. Please try again in a moment.'; err.classList.add('on'); }
   }
 
@@ -75,7 +75,7 @@
       if (btn.disabled) return;
       btn.disabled = true;
       var label = btn.querySelector('.t');
-      var old = label ? label.textContent : '';
+      var old = label ? label.innerHTML : '';
       if (label) label.textContent = 'Opening checkout…';
       if (window.fbq) fbq('track', 'InitiateCheckout', { content_name: P.name, value: P.price, currency: C.CURRENCY });
 
