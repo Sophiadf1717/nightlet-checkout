@@ -41,6 +41,22 @@ h1 span{display:block;font-weight:300}
 .btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:20px 16px;border-radius:12px;background:var(--gold);color:var(--goldink);text-decoration:none;font-family:"Ysabeau SC",serif;font-size:17px;text-transform:uppercase;letter-spacing:.12em;font-weight:600;border:0;cursor:pointer;min-height:63px}
 .btn[disabled]{opacity:.6;cursor:progress}
 
+/* Warm glow so the button lifts off the dark page */
+.btn{box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 32px rgba(224,192,140,.22)}
+.offer .btn{animation:glow 3.6s ease-in-out infinite}
+@keyframes glow{
+  0%,100%{box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 30px rgba(224,192,140,.26)}
+  50%    {box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 56px rgba(224,192,140,.5)}
+}
+@media (prefers-reduced-motion:reduce){.offer .btn{animation:none;box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 44px rgba(224,192,140,.36)}}
+.sticky .btn{box-shadow:0 0 22px rgba(224,192,140,.26)}
+.paper .btn{box-shadow:0 8px 22px rgba(0,0,0,.18)}
+
+/* The first button carries a sentence, so it needs a little more room on
+   narrow phones than the short neutral labels do. */
+.offer .btn{letter-spacing:.09em}
+@media (max-width:400px){.offer .btn{font-size:15.5px;letter-spacing:.055em}}
+
 .fine{font-family:"Ysabeau SC",serif;text-align:center;color:var(--muted);font-size:15px}
 .err{display:none;text-align:center;color:#ffb4a8;font-size:15px}
 .err.on{display:block}
