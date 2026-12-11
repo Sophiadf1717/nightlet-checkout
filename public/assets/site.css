@@ -103,6 +103,36 @@ h2 b{font-weight:700}
 .sticky .btn{min-height:54px;padding:14px;font-size:16px;border-radius:10px}
 body.has-sticky .disc{padding-bottom:104px}
 
+/* Promo bar - full width above everything */
+.promo{background:var(--gold);color:var(--goldink);text-align:center;padding:9px 14px;font-family:"Ysabeau SC",serif;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;line-height:1.3}
+
+/* The questions she arrived with, before the page answers any of them */
+.asks{padding:4px 24px 30px}
+.asks h2{font-size:27px;margin-bottom:14px;line-height:1.14}
+.asklist{list-style:none;border-top:1px solid #34302b}
+.asklist li{display:flex;align-items:center;gap:15px;padding:14px 2px;border-bottom:1px solid #34302b;font-size:19px;line-height:1.25}
+.asknum{flex:none;width:29px;height:29px;border-radius:50%;border:1px solid var(--goldline);color:var(--goldsoft);display:flex;align-items:center;justify-content:center;font-family:"Josefin Sans",sans-serif;font-size:12px;font-weight:600}
+
+/* Trust strip */
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#1b1917;border-top:1px solid #312d29;border-bottom:1px solid #312d29;padding:17px 14px;margin-top:22px}
+.trust>div{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;font-family:"Ysabeau SC",serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#cbc5bd}
+.trust svg{color:var(--goldsoft)}
+
+/* The other two readings */
+.more{padding:30px 24px 8px}
+.more h2{font-size:27px;margin-bottom:14px}
+.mcards{display:grid;gap:11px}
+.mcard{display:flex;align-items:center;gap:14px;background:var(--chip);border:1px solid var(--chipline);border-radius:12px;padding:10px;text-decoration:none;color:inherit}
+.mcard img{width:72px;height:72px;border-radius:8px;object-fit:cover;flex:none}
+.mcard .mt{font-family:"Ysabeau SC",serif;font-size:19px;font-weight:600;letter-spacing:.05em;line-height:1.1}
+.mcard .md{font-size:16px;color:var(--muted);line-height:1.22;margin-top:3px}
+.mcard .mp{margin-left:auto;font-family:"Ysabeau SC",serif;font-size:21px;font-weight:600;color:var(--goldsoft);flex:none}
+
+/* Footer */
+.foot{margin-top:26px;padding:24px 0 0;border-top:1px solid #2b2724;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.foot .fb{font-family:"Ysabeau SC",serif;font-weight:300;font-size:21px;letter-spacing:.15em;color:#e7e1d8}
+.foot .disc{text-align:center}
+
 /* Thanks */
 .thanks .hero{height:min(560px,80vh);min-height:480px}
 .thanks .panel{padding:8px 24px 40px;display:flex;flex-direction:column;gap:16px}
@@ -160,6 +190,19 @@ body.has-sticky .disc{padding-bottom:104px}
   .mirror .turn{font-size:52px;margin-top:4px}
   .proof .lead{text-align:center;max-width:440px;margin:0 auto 18px}
   .sticky{display:none!important}
+
+  /* New blocks */
+  .promo{font-size:13px;padding:11px 16px;letter-spacing:.16em}
+  .asks{max-width:760px;margin:0 auto;padding:8px 40px 56px}
+  .asks h2{font-size:38px;margin-bottom:20px}
+  .asklist li{font-size:21px;padding:17px 2px}
+  .trust{max-width:var(--wrap);margin:40px auto 0;padding:26px 40px;gap:24px}
+  .trust>div{font-size:13px}
+  .more{max-width:var(--wrap);margin:0 auto;padding:60px 40px 8px}
+  .more h2{font-size:38px;text-align:center;margin-bottom:24px}
+  .mcards{grid-template-columns:1fr 1fr;gap:18px}
+  .mcard{padding:12px}
+  .foot{margin-top:46px;padding-top:34px}
 
   /* How it works */
   .paper{padding:84px 40px 92px}
