@@ -1,4 +1,4 @@
-:root{--page:#141414;--ink:#f1efec;--muted:#b9b4ad;--chip:#232120;--chipline:#46413d;--blue:#2f6fde;--imsg:#2f6fde;--paper:#f0efed;--paperink:#141414}
+:root{--page:#141414;--ink:#f1efec;--muted:#b9b4ad;--chip:#232120;--chipline:#46413d;--blue:#2f6fde;--imsg:#2f6fde;--gold:#e0c08c;--goldink:#1a1510;--goldsoft:#c9a46c;--goldline:#5f5440;--paper:#f0efed;--paperink:#141414}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--page)}
 body{background:var(--page);color:var(--ink);font-family:"Darker Grotesque",system-ui,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased;line-height:1.45}
@@ -25,7 +25,8 @@ h1 span{display:block;font-weight:300}
 
 /* Offer */
 .offer{padding:18px 24px 30px;display:flex;flex-direction:column;gap:13px}
-.label{font-family:"Ysabeau SC",serif;font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:#e7e1d8}
+.label{font-family:"Ysabeau SC",serif;font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:#e7e1d8;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{display:inline-block;padding:4px 10px 3px;border-radius:5px;background:var(--gold);color:var(--goldink);letter-spacing:.16em;font-size:12px}
 .card{background:var(--chip);border:1px solid var(--chipline);border-radius:12px;padding:18px}
 .card .name{font-family:"Ysabeau SC",serif;font-size:19px;text-transform:capitalize;letter-spacing:.12em;font-weight:600}
 .price{font-family:"Ysabeau SC",serif;font-size:46px;font-weight:600;letter-spacing:.02em;margin:4px 0 2px}
@@ -33,8 +34,8 @@ h1 span{display:block;font-weight:300}
 .where{display:flex;align-items:center;gap:8px;color:#fff;font-size:18px;margin-bottom:6px}
 .inc{list-style:none;margin-top:11px;display:grid;gap:9px}
 .inc li{display:flex;align-items:center;gap:14px;font-size:19px;line-height:1.2}
-.ring{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #7a746e;display:flex;align-items:center;justify-content:center;color:#e9e4dc}
-.btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:20px 16px;border-radius:14px;background:var(--blue);color:#fff;text-decoration:none;font-family:"Ysabeau SC",serif;font-size:17px;text-transform:uppercase;letter-spacing:.12em;font-weight:600;border:0;cursor:pointer;min-height:63px}
+.ring{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--goldline);display:flex;align-items:center;justify-content:center;color:var(--goldsoft)}
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:20px 16px;border-radius:12px;background:var(--gold);color:var(--goldink);text-decoration:none;font-family:"Ysabeau SC",serif;font-size:17px;text-transform:uppercase;letter-spacing:.12em;font-weight:600;border:0;cursor:pointer;min-height:63px}
 .btn[disabled]{opacity:.6;cursor:progress}
 .fine{font-family:"Ysabeau SC",serif;text-align:center;color:var(--muted);font-size:15px}
 .err{display:none;text-align:center;color:#ffb4a8;font-size:15px}
@@ -76,28 +77,29 @@ h2 b{font-weight:700}
 .disc{font-family:"Ysabeau SC",serif;color:#7d7872;font-size:12px;line-height:1.4;padding:0 24px 30px}
 
 /* Mirror - names her situation back to her, before any price */
-.mirror{padding:36px 24px 28px;display:flex;flex-direction:column;gap:3px}
-.mirror p{font-family:"Ysabeau SC",serif;font-size:26px;line-height:1.2;font-weight:300;color:#8b857e;letter-spacing:.03em;white-space:nowrap}
-.mirror .turn{font-weight:600;color:#f1efec;font-size:30px;letter-spacing:.04em;margin-top:14px}
+.mirror{padding:42px 24px 34px;display:flex;flex-direction:column;gap:2px}
+.mirror p{font-family:"Ysabeau SC",serif;font-size:31px;line-height:1.14;font-weight:300;color:var(--goldsoft);letter-spacing:.07em;white-space:nowrap}
+.mirror .turn{font-weight:600;color:#f1efec;font-size:37px;letter-spacing:.03em;margin-top:2px}
 
-@media (max-width:359px){.mirror p{font-size:23px;white-space:normal;text-wrap:balance}}
+@media (max-width:359px){.mirror p{font-size:27px;white-space:normal}.mirror .turn{font-size:32px}}
 
 /* Proof - the reading itself, moved above the offer */
 .proof{padding-top:4px}
 .proof .lead{font-family:"Ysabeau SC",serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#9b958d;margin-bottom:13px}
 
 /* Price now sits under the list, not above it */
-.pricerow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--chipline);flex-wrap:wrap}
-.pricerow .price{margin:0;line-height:1}
-.pricerow .price small{display:block;margin:4px 0 0}
-.pricerow .where{margin:0;font-size:16px;color:var(--muted)}
+.pricerow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:16px;padding-top:15px;border-top:1px solid var(--goldline);flex-wrap:wrap}
+.pricerow .price{margin:0;line-height:.95}
+.pricerow .price small{display:inline;margin-left:7px}
+.plabel{font-family:"Ysabeau SC",serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--goldsoft);margin-bottom:5px}
+.pricerow .where{margin:0 0 4px;font-size:16px;color:var(--muted)}
 
 /* Sticky buy bar - the page is four screens long on a phone */
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(20,20,20,.93);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid #332f2c;padding:10px 16px calc(10px + env(safe-area-inset-bottom));transform:translateY(115%);transition:transform .22s ease}
 .sticky.on{transform:none}
 .sin{display:flex;align-items:center;gap:14px;max-width:520px;margin:0 auto}
-.sp{font-family:"Ysabeau SC",serif;font-size:29px;font-weight:600;flex:none;line-height:1}
-.sp small{display:block;font-size:10px;color:var(--muted);font-weight:300;letter-spacing:.1em;margin-top:3px;text-transform:uppercase}
+.sp{font-family:"Ysabeau SC",serif;font-size:28px;font-weight:600;flex:none;line-height:1}
+.sl{display:block;font-size:10px;color:var(--goldsoft);font-weight:600;letter-spacing:.14em;margin-bottom:4px;text-transform:uppercase}
 .sticky .btn{min-height:54px;padding:14px;font-size:16px;border-radius:10px}
 body.has-sticky .disc{padding-bottom:104px}
 
@@ -154,8 +156,8 @@ body.has-sticky .disc{padding-bottom:104px}
 
   /* Mirror + proof */
   .mirror{max-width:780px;margin:0 auto;padding:68px 40px 48px;text-align:center;align-items:center;gap:4px}
-  .mirror p{font-size:34px}
-  .mirror .turn{font-size:38px;margin-top:20px}
+  .mirror p{font-size:40px}
+  .mirror .turn{font-size:52px;margin-top:4px}
   .proof .lead{text-align:center;max-width:440px;margin:0 auto 18px}
   .sticky{display:none!important}
 
