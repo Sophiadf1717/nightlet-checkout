@@ -24,7 +24,7 @@ h1 span{display:block;font-weight:300}
 .sub{font-size:18px;line-height:1.24;color:#e6e1da;text-wrap:balance;max-width:30ch}
 
 /* Offer */
-.offer{padding:18px 24px 30px;display:flex;flex-direction:column;gap:13px}
+.offer{padding:22px 24px 34px;display:flex;flex-direction:column;gap:14px}
 .label{font-family:"Ysabeau SC",serif;font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:#e7e1d8;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .chip{display:inline-block;padding:4px 10px 3px;border-radius:5px;background:var(--gold);color:var(--goldink);letter-spacing:.16em;font-size:12px}
 .card{background:var(--chip);border:1px solid var(--chipline);border-radius:12px;padding:18px}
@@ -32,9 +32,9 @@ h1 span{display:block;font-weight:300}
 .price{font-family:"Ysabeau SC",serif;font-size:46px;font-weight:600;letter-spacing:.02em;margin:4px 0 2px}
 .price small{font-size:13px;color:var(--muted);font-weight:300;letter-spacing:.08em;margin-left:6px;text-transform:uppercase}
 .where{display:flex;align-items:center;gap:8px;color:#fff;font-size:18px;margin-bottom:6px}
-.inc{list-style:none;margin-top:11px;display:grid;gap:9px}
-.inc li{display:flex;align-items:center;gap:14px;font-size:19px;line-height:1.2}
-.ring{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--goldline);display:flex;align-items:center;justify-content:center;color:var(--goldsoft)}
+.inc{list-style:none;margin-top:14px;display:grid;gap:14px}
+.inc li{display:flex;align-items:center;gap:15px;font-size:19px;line-height:1.25}
+.ring{flex:none;width:24px;height:24px;display:flex;align-items:center;justify-content:center;color:var(--goldsoft)}
 .btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:20px 16px;border-radius:12px;background:var(--gold);color:var(--goldink);text-decoration:none;font-family:"Ysabeau SC",serif;font-size:17px;text-transform:uppercase;letter-spacing:.12em;font-weight:600;border:0;cursor:pointer;min-height:63px}
 .btn[disabled]{opacity:.6;cursor:progress}
 .fine{font-family:"Ysabeau SC",serif;text-align:center;color:var(--muted);font-size:15px}
@@ -46,12 +46,12 @@ h1 span{display:block;font-weight:300}
 .pitch{display:flex;flex-direction:column}
 .pitch .offer{order:1}
 .pitch .band{order:2}
-.band{position:relative;height:auto;aspect-ratio:4/5;max-height:min(620px,68vh);overflow:hidden;margin:26px 0 8px}
+.band{position:relative;height:auto;aspect-ratio:4/5;max-height:min(620px,68vh);overflow:hidden;margin:36px 0 10px}
 .band.tall{aspect-ratio:4/5;max-height:min(680px,72vh)}
 .band img{width:100%;height:100%;object-fit:cover}
 
 /* How it works */
-.paper{background:var(--paper);color:var(--paperink);padding:44px 24px 46px;margin-top:30px}
+.paper{background:var(--paper);color:var(--paperink);padding:56px 24px 58px;margin-top:44px}
 h2{font-family:"Ysabeau SC",serif;font-size:34px;letter-spacing:.06em;text-transform:capitalize;font-weight:300;margin-bottom:22px}
 h2 b{font-weight:700}
 .steps{list-style:none;display:grid;gap:20px}
@@ -61,7 +61,7 @@ h2 b{font-weight:700}
 .steps p{font-size:19px;line-height:1.45}
 
 /* How it feels */
-.dark{padding:38px 24px 14px}
+.dark{padding:56px 24px 18px}
 .phone{border:1px solid #2c2c2e;border-radius:18px;overflow:hidden;background:#000}
 .phead{background:#1c1c1e;text-align:center;padding:14px 0 10px;font-family:-apple-system,"SF Pro Text",system-ui,sans-serif;font-size:14px;font-weight:600}
 .pbody{padding:16px 12px;display:flex;flex-direction:column;gap:8px;font-family:-apple-system,"SF Pro Text",system-ui,sans-serif;font-weight:400}
@@ -72,12 +72,12 @@ h2 b{font-weight:700}
 .cap{font-family:"Ysabeau SC",serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--muted);margin:16px 0 0}
 
 /* Questions */
-.qs{padding:42px 24px 8px}
+.qs{padding:56px 24px 8px}
 .qs h2{font-weight:600;margin-bottom:0}
 .q{border-top:1px solid #3a3734;padding:17px 0}
 .q h3{font-family:"Ysabeau SC",serif;font-size:16px;text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:6px}
 .q p{color:#cfcac3;font-size:19px;line-height:1.45}
-.end{padding:20px 24px 16px;display:flex;flex-direction:column;gap:16px}
+.end{padding:34px 24px 16px;display:flex;flex-direction:column;gap:16px}
 .disc{font-family:"Ysabeau SC",serif;color:#7d7872;font-size:12px;line-height:1.4;padding:0 24px 30px}
 
 /* Mirror - names her situation back to her, before any price */
@@ -138,7 +138,7 @@ body.has-sticky .disc{padding-bottom:104px}
 .trust svg{color:var(--goldsoft)}
 
 /* The other two readings */
-.more{padding:42px 24px 8px}
+.more{padding:58px 24px 8px}
 .more h2{font-size:27px;margin-bottom:14px}
 .mcards{display:grid;gap:11px}
 .mcard{display:flex;align-items:center;gap:14px;background:var(--chip);border:1px solid var(--chipline);border-radius:12px;padding:10px;text-decoration:none;color:inherit}
@@ -148,7 +148,7 @@ body.has-sticky .disc{padding-bottom:104px}
 .mcard .mp{margin-left:auto;font-family:"Ysabeau SC",serif;font-size:21px;font-weight:600;color:var(--goldsoft);flex:none}
 
 /* Footer */
-.foot{margin-top:26px;padding:24px 0 0;border-top:1px solid #2b2724;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.foot{margin-top:46px;padding:30px 0 0;border-top:1px solid #2b2724;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
 .foot .fb{font-family:"Ysabeau SC",serif;font-weight:300;font-size:21px;letter-spacing:.15em;color:#e7e1d8}
 .foot .disc{text-align:center}
 
@@ -191,6 +191,7 @@ body.has-sticky .disc{padding-bottom:104px}
   .card{padding:26px}
   .price{font-size:54px}
   .inc li{font-size:20px}
+  .ring{width:26px;height:26px}
   .btn{font-size:19px;min-height:68px}
   .fine{font-size:16px}
 
@@ -218,7 +219,7 @@ body.has-sticky .disc{padding-bottom:104px}
   .asklist li{font-size:21px;padding:17px 2px}
   .trust{max-width:var(--wrap);margin:40px auto 0;padding:26px 40px;gap:24px}
   .trust>div{font-size:13px}
-  .more{max-width:var(--wrap);margin:0 auto;padding:60px 40px 8px}
+  .more{max-width:var(--wrap);margin:0 auto;padding:84px 40px 8px}
   .more h2{font-size:38px;text-align:center;margin-bottom:24px}
   .mcards{grid-template-columns:1fr 1fr;gap:18px}
   .mcard{padding:12px}
@@ -234,7 +235,7 @@ body.has-sticky .disc{padding-bottom:104px}
   .steps p{font-size:20px}
 
   /* How it feels */
-  .dark{padding:92px 40px 24px}
+  .dark{padding:104px 40px 28px}
   .dark h2{max-width:var(--wrap);margin-left:auto;margin-right:auto;text-align:center}
   .dark .phone{max-width:440px;margin:0 auto}
   .dark .cap{max-width:440px;margin:14px auto 0;text-align:center}
