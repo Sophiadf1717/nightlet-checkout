@@ -41,7 +41,11 @@ h1 span{display:block;font-weight:300}
 .err{display:none;text-align:center;color:#ffb4a8;font-size:15px}
 .err.on{display:block}
 
-.pitch{display:contents}
+/* Phone: the offer sits straight under the hero, the photo follows as a breather.
+   Desktop keeps them side by side (see the desktop block). */
+.pitch{display:flex;flex-direction:column}
+.pitch .offer{order:1}
+.pitch .band{order:2}
 .band{position:relative;height:250px;overflow:hidden}
 .band.tall{height:300px}
 .band img{width:100%;height:100%;object-fit:cover}
