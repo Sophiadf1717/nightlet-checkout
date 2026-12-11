@@ -108,7 +108,7 @@ body.has-sticky .disc{padding-bottom:104px}
 
 /* The questions she arrived with, before the page answers any of them */
 .asks{padding:4px 24px 30px}
-.asks h2{font-size:27px;margin-bottom:14px;line-height:1.14}
+.asks h2{font-size:27px;margin-bottom:14px;line-height:1.14;text-transform:none}
 .asklist{list-style:none;border-top:1px solid #34302b}
 .asklist li{display:flex;align-items:center;gap:15px;padding:14px 2px;border-bottom:1px solid #34302b;font-size:19px;line-height:1.25}
 .asknum{flex:none;width:29px;height:29px;border-radius:50%;border:1px solid var(--goldline);color:var(--goldsoft);display:flex;align-items:center;justify-content:center;font-family:"Josefin Sans",sans-serif;font-size:12px;font-weight:600}
