@@ -8,6 +8,7 @@ window.NL = {
   // Nightlet-Backend: Produkte mit einer Kampagnen-ID laufen über api2.client.nightlet.ai,
   // alle anderen weiter über die eigene Netlify-Funktion mit Stripe.
   API: "https://api2.client.nightlet.ai",
+  STRIPE_PK: "pk_live_51UfKTPHPlFiPO6odi0YL8naDM40Aq1Bm3hFI2oURo7Td7zQ85ofcN0XOTOedPwgxTy5uO7aEh2nn9ys08EvFpklm00XZE68BV0",
   LANG: "en",
   MARKETING_CONSENT: true,   // steuert, ob fbclid/_fbp/_fbc an Nightlet gehen (siehe README)
   CAMPAIGNS: {

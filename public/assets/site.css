@@ -79,6 +79,38 @@ h1 span{display:block;font-weight:300}
 .err{display:none;text-align:center;color:#ffb4a8;font-size:15px}
 .err.on{display:block}
 
+.checkout-open{overflow:hidden}
+.checkout-modal{
+  position:fixed;inset:var(--checkout-top,0px) 0 auto;z-index:100;
+  height:var(--checkout-height,100vh);height:var(--checkout-height,100dvh);
+  display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;
+  padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right))
+          max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  background:rgba(14,12,11,.82);color-scheme:dark;
+}
+.checkout-panel{
+  position:relative;flex:none;width:100%;max-width:460px;margin:auto;
+  padding:clamp(20px,5vw,32px);border:1px solid var(--goldline);border-radius:18px;
+  background:var(--page);box-shadow:0 20px 64px rgba(0,0,0,.45);
+}
+.checkout-panel .brand{color:var(--gold);font-size:18px;padding-right:44px}
+.checkout-close{
+  position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:10px;
+  background:transparent;color:var(--ink);font:28px/1 "Ysabeau SC",serif;cursor:pointer;
+}
+.checkout-close:hover{background:var(--chip)}
+.checkout-close:disabled{opacity:.55;cursor:progress}
+.checkout-modal button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.checkout-summary{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:12px 0 20px;padding-bottom:16px;border-bottom:1px solid var(--chipline)}
+.checkout-summary h2{margin:0;font-size:clamp(25px,7vw,34px);line-height:1.05;letter-spacing:.03em}
+.checkout-total{font:600 20px "Ysabeau SC",serif;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
+.checkout-status,.checkout-error{margin-top:12px;font-size:19px}
+.checkout-status{color:var(--muted)}
+.checkout-error{color:#ffb4a8}
+.checkout-status:empty,.checkout-error:empty{margin:0}
+.checkout-panel .btn{margin-top:16px;box-shadow:none}
+.checkout-panel [hidden]{display:none}
+
 /* Phone: the offer sits straight under the hero, the photo follows as a breather.
    Desktop keeps them side by side (see the desktop block). */
 .pitch{display:flex;flex-direction:column}
