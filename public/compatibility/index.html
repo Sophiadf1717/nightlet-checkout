@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#141414">
-  <meta name="robots" content="noindex">
   <title>Nightlet &middot; Compatibility Check</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,25 +59,6 @@
         </div>
       </section>
 
-      <section class="compat-proof compat-warm">
-        <div class="compat-inner compat-stack">
-          <p class="compat-placeholder">Platzhalter &middot; echte Stimmen fehlen</p>
-          <div class="compat-counter">
-            <div class="compat-avatars" aria-hidden="true">
-              <span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><circle cx="12" cy="9" r="3.4"/><path d="M5.5 19.5a6.5 6.5 0 0 1 13 0"/></svg></span>
-              <span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><circle cx="12" cy="9" r="3.4"/><path d="M5.5 19.5a6.5 6.5 0 0 1 13 0"/></svg></span>
-              <span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><circle cx="12" cy="9" r="3.4"/><path d="M5.5 19.5a6.5 6.5 0 0 1 13 0"/></svg></span>
-              <span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><circle cx="12" cy="9" r="3.4"/><path d="M5.5 19.5a6.5 6.5 0 0 1 13 0"/></svg></span>
-              <span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><circle cx="12" cy="9" r="3.4"/><path d="M5.5 19.5a6.5 6.5 0 0 1 13 0"/></svg></span>
-            </div>
-            <p>[ANZAHL] readings<br>delivered so far</p>
-          </div>
-          <div class="compat-review">
-            <p class="compat-review-text" data-rot="review">[PLATZHALTER — hier steht später ein echtes Zitat einer Käuferin]</p>
-            <p class="compat-reviewer" data-rot="reviewer">[Vorname], [Ort]</p>
-          </div>
-        </div>
-      </section>
 
       <div class="compat-cta compat-warm">
         <div class="compat-inner compat-stack">
@@ -102,13 +82,6 @@
         </div>
       </section>
 
-      <section class="compat-screenshot compat-warm">
-        <div class="compat-inner compat-stack">
-          <p class="compat-placeholder">Funktion noch nicht gebaut</p>
-          <h2>Send us<br><b>the screenshot.</b></h2>
-          <p class="compat-description">Stuck on one message? Send it over and we read it against both charts.</p>
-        </div>
-      </section>
 
       <section class="compat-questions compat-paper">
         <div class="compat-inner compat-stack">
@@ -137,14 +110,12 @@
   <script>
     (function () {
       const quote = document.querySelector('[data-rot="quote"]');
-      const review = document.querySelector('[data-rot="review"]');
+      if (!quote) return;
       const questions = [quote.textContent, '“Is this a season or a life?”', '“Why do we keep having the same fight?”', '“Does he actually fit me?”'];
-      const placeholders = [review.textContent, '[PLATZHALTER — zweites echtes Zitat]', '[PLATZHALTER — drittes echtes Zitat]'];
       let index = 0;
       setInterval(function () {
         index++;
         quote.textContent = questions[index % questions.length];
-        review.textContent = placeholders[index % placeholders.length];
       }, 3400);
     })();
   </script>
