@@ -307,7 +307,7 @@
 .compat-description { color: #5c564e; font-size: 21px; line-height: 1.32; }
 .compat-questions { --stack-padding: 44px 18px; --stack-gap: 12px; }
 .compat-questions .compat-kicker { color: #a08a63; letter-spacing: .24em; }
-.compat-questions .compat-description { font-size: 19px; line-height: 1.3; }
+.compat-questions .compat-description { font-size: 19px; line-height: 1.3; max-width: none; }
 
 .compat-paper h2, .compat-warm h2, .compat-chat h2,
 .compat-paper .compat-kicker, .compat-warm .compat-kicker, .compat-chat .compat-kicker,
