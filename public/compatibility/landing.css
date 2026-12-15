@@ -99,8 +99,12 @@
   gap: 20px;
 }
 
+.compat-hero-copy { text-align: center; }
+
 .compat-hero h1 {
   color: #f7f5f2;
+  margin-inline: auto;
+  max-width: 18ch;
   font-size: clamp(35px, 9.54vw, 41px);
   line-height: 1.06;
   text-align: center;
@@ -159,7 +163,7 @@
 
 .compat-paper { background: #f0edea; color: #1a1a1a; }
 .compat-warm { background: #f0edea; color: #1a1a1a; }
-.compat-steps { --stack-padding: 46px 44px; --stack-gap: 20px; }
+.compat-steps { --stack-padding: 46px 14px; --stack-gap: 20px; }
 
 .compat-timeline {
   padding-block: 4px 2px;
@@ -254,7 +258,7 @@
 
 .compat-reviewer { color: #8a7a63; font-size: 18px; font-weight: 600; }
 
-.compat-cta { --stack-padding: 34px 38px; --stack-gap: 12px; }
+.compat-cta { --stack-padding: 12px 40px; --stack-gap: 12px; }
 
 .compat-cta .compat-buy {
   border: 1px solid var(--goldsoft);
@@ -301,7 +305,7 @@
 }
 
 .compat-description { color: #5c564e; font-size: 21px; line-height: 1.32; }
-.compat-questions { --stack-gap: 12px; }
+.compat-questions { --stack-padding: 44px 18px; --stack-gap: 12px; }
 .compat-questions .compat-kicker { color: #a08a63; letter-spacing: .24em; }
 .compat-questions .compat-description { font-size: 19px; line-height: 1.3; }
 
