@@ -339,3 +339,23 @@
 .compat-trust-list li { padding-block: 13px 0; border-top: 1px solid #ddd7d0; }
 .compat-trust-list li:first-child { padding-top: 0; border-top: 0; }
 .compat-trust-list b { display: block; font-weight: 600; color: #33302b; }
+
+/* Mittige Ausrichtung im Hero gilt fuer Headline und Zeilen darunter, aber nicht
+   fuer die Merkmalsliste: dort stehen die Icons links, der Text gehoert daneben. */
+.compat-benefits {
+  max-width: 34ch;
+  margin-inline: auto;
+  text-align: left;
+}
+
+/* Keine einzelnen Woerter auf der letzten Zeile. */
+.compat-benefits p,
+.compat-cta p,
+.compat-quote,
+.compat-questions .compat-description,
+.compat-hero-copy .compat-fineprint,
+.compat-trust-list li { text-wrap: balance; }
+
+.compat-cta p { max-width: 30ch; margin-inline: auto; }
+.compat-trust-list { max-width: 36ch; }
+.compat-quote { max-width: 24ch; margin-inline: auto; }
