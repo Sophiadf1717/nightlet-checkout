@@ -25,6 +25,10 @@
   var id = qs.get('session_id') || '';
   var product = qs.get('p') || '';
   var campaign = (C.CAMPAIGNS || {})[product] || '';
+  var hosted = qs.get('checkout') === 'hosted';
+  var sessionKey = 'nightletSession';
+  var saved;
+  try { saved = JSON.parse(sessionStorage.getItem(sessionKey)); } catch (e) {}
 
   function hero(key) {
     if (key && HERO[key]) { $('heroImg').src = HERO[key][0]; $('heroImg').style.objectPosition = HERO[key][1]; }
@@ -44,10 +48,10 @@
     if (back) $('back').href = back;
     show('unpaid');
   }
-  function stillWorking() {
-    unpaid('Almost there.', 'Reload this page in a moment.', product ? '/' + product + '/' : '/');
+  if (campaign && saved && saved.sessionId && !hosted) {
+    if (saved.campaign !== campaign || (id && id !== saved.sessionId)) id = '';
+    else id = saved.sessionId;
   }
-
   if (!id) { unpaid('Nothing to show here.', 'Start from a reading page.'); return; }
 
   hero(product);
@@ -55,32 +59,74 @@
 
   // --- Nightlet backend (campaigns)
   if (campaign) {
-    var tries = 0;
-    (function ask() {
-      fetch(C.API + '/landing/campaigns/' + campaign + '/purchase', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ sessionId: id })
-      })
-        .then(function (r) { return r.json(); })
-        .then(function (res) {
-          var d = res.data || {};
-          if (d.status === 'open') {
-            if (++tries < 5) { setTimeout(ask, 2000); return; }
-            stillWorking(); return;
+    var body = { sessionId: id };
+    if (saved && saved.sessionId === id && saved.campaign === campaign && saved.resumeToken) body.resumeToken = saved.resumeToken;
+    var interval = 7000;
+    var nextCheck = 0;
+    var back = $('back');
+    var note = $('unpaid').querySelector('.sub');
+    var retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'btn';
+    retry.textContent = 'Check payment again';
+
+    function stillWorking() {
+      back.style.display = note.style.display = 'none';
+      back.after(retry);
+      retry.disabled = false;
+      retry.textContent = 'Check payment again';
+      unpaid('Almost there.', 'Check again in a moment.');
+    }
+
+    async function check(remaining) {
+      var delay = nextCheck - Date.now();
+      if (delay > 0) { setTimeout(function () { check(remaining); }, Math.min(delay, 2147483647)); return; }
+      nextCheck = Date.now() + interval;
+      try {
+        var response = await fetch(C.API + '/landing/campaigns/' + campaign + '/purchase', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+        });
+        if (response.status === 429) {
+          var header = response.headers.get('Retry-After');
+          var retryAt = /^\d+$/.test(header) ? Date.now() + Number(header) * 1000 : Date.parse(header);
+          if (Number.isFinite(retryAt)) nextCheck = Math.max(nextCheck, retryAt);
+        } else if (response.ok) {
+          var data = (await response.json()).data || {};
+          if (data.status === 'paid') {
+            var messages = data.messages || [];
+            var message = messages.find(function (item) { return item.language === (C.LANG || 'en'); }) || messages[0];
+            if (message) { paid(message.text, message.link || sms(message.text)); return; }
           }
-          if (d.status === 'paid') {
-            var list = d.messages || [];
-            var m = list.filter(function (x) { return x.language === (C.LANG || 'en'); })[0] || list[0];
-            if (m) { paid(m.text, m.link || sms(m.text)); return; }
-            stillWorking(); return;
+          var terminal = {
+            claimed: ['Already claimed.', 'That message has been used. Check your iMessage.'],
+            expired: ['Not quite.', 'Nothing was charged.'],
+            failed: ['Something went wrong.', 'Your payment is being refunded.']
+          };
+          if (Object.hasOwn(terminal, data.status)) {
+            if (body.resumeToken) {
+              try {
+                var current = JSON.parse(sessionStorage.getItem(sessionKey));
+                if (current && current.sessionId === id && current.campaign === campaign) sessionStorage.removeItem(sessionKey);
+              } catch (e) {}
+            }
+            retry.remove();
+            back.style.display = note.style.display = '';
+            unpaid(terminal[data.status][0], terminal[data.status][1], '/' + product + '/');
+            return;
           }
-          if (d.status === 'claimed') { unpaid('Already claimed.', 'That message has been used. Check your iMessage.', product ? '/' + product + '/' : '/'); return; }
-          if (d.status === 'expired') { unpaid('Not quite.', 'Nothing was charged.', product ? '/' + product + '/' : '/'); return; }
-          if (d.status === 'failed') { unpaid('Something went wrong.', 'Your payment is being refunded.', product ? '/' + product + '/' : '/'); return; }
-          stillWorking();
-        })
-        .catch(function () { stillWorking(); });
-    })();
+        }
+      } catch (e) {}
+      if (remaining > 1) check(remaining - 1);
+      else stillWorking();
+    }
+
+    retry.onclick = function () {
+      if (retry.disabled) return;
+      retry.disabled = true;
+      retry.textContent = 'Checking payment…';
+      check(5);
+    };
+    check(5);
     return;
   }
 
