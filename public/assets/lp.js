@@ -40,6 +40,10 @@
   // Nightlet's visitor object: flat strings, click ids only with marketing consent.
   function visitor() {
     var v = {};
+    try {
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (tz) v.time_zone = String(tz).slice(0, 100);
+    } catch (e) {}
     ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function (k) {
       if (stored[k]) v[k] = String(stored[k]).slice(0, 1000);
     });
