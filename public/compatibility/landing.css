@@ -1,0 +1,315 @@
+.compatibility-page {
+  --compat-display: "Ysabeau SC", Georgia, serif;
+  --compat-gutter: clamp(20px, 6.52vw, 28px);
+  max-width: none;
+  line-height: normal;
+}
+
+.compat-inner {
+  width: min(100%, 600px);
+  margin-inline: auto;
+  padding-inline: var(--compat-gutter);
+}
+
+.compat-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, 17px);
+  padding-block: var(--stack-padding, 44px 42px);
+}
+
+.compatibility-page h1,
+.compatibility-page h2 {
+  margin: 0;
+  font-family: var(--compat-display);
+  font-weight: 300;
+  letter-spacing: .025em;
+  text-transform: none;
+}
+
+.compatibility-page h2 {
+  font-size: 31px;
+  line-height: 1.08;
+}
+
+.compatibility-page h2 b { font-weight: 600; }
+
+.compat-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--page);
+}
+
+.compat-art,
+.compat-hero-inner { grid-area: 1 / 1; }
+
+.compat-art {
+  display: grid;
+  width: min(100%, 820px);
+  justify-self: center;
+  contain: size;
+  isolation: isolate;
+}
+
+.compat-art img,
+.compat-art::after { grid-area: 1 / 1; }
+
+.compat-art img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: 50% 38%;
+  filter: grayscale(1) contrast(1.05) brightness(.8);
+}
+
+.compat-art::after {
+  content: "";
+  z-index: 1;
+  background: linear-gradient(to bottom, rgb(20 20 20 / .6) 0%, rgb(20 20 20 / .28) 22%, rgb(20 20 20 / .82) 54%, #141414 86%);
+}
+
+@media (min-width: 600px) {
+  .compat-art { mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent); }
+}
+
+.compat-hero-inner {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(145px, 45vw, 220px);
+  min-height: clamp(750px, 216.75vw, 932px);
+  padding-block: 28px 36px;
+}
+
+.compat-brand {
+  font: 300 19px var(--compat-display);
+  letter-spacing: .24em;
+}
+
+.compat-hero .compat-brand {
+  color: #fff;
+  text-align: center;
+}
+
+.compat-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.compat-hero h1 {
+  color: #f7f5f2;
+  font-size: clamp(35px, 9.54vw, 41px);
+  line-height: 1.06;
+  text-align: center;
+}
+
+.compat-subtitle {
+  max-width: 25ch;
+  margin-inline: auto;
+  color: #cfc9c1;
+  font-size: 22px;
+  line-height: 1.26;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.compat-benefits {
+  display: grid;
+  gap: 14px;
+  margin-top: 2px;
+  padding-block: 18px;
+  border-block: 1px solid #38352f;
+  list-style: none;
+  color: #e3ded7;
+  font-size: 21px;
+  line-height: 1.22;
+}
+
+.compat-benefits li { display: flex; align-items: center; gap: 14px; }
+.compat-benefits svg { flex: none; color: var(--gold); }
+
+.compat-buy {
+  width: 100%;
+  min-height: 44px;
+  padding: 19px 12px;
+  border: 0;
+  border-radius: 0;
+  background: var(--gold);
+  color: var(--goldink);
+  font: 600 22px var(--compat-display);
+  letter-spacing: .17em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.compat-buy:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+.compat-buy:disabled { opacity: .6; cursor: progress; }
+
+.compat-fine {
+  max-width: 34ch;
+  margin-inline: auto;
+  color: #6f6a64;
+  font-size: 16px;
+  line-height: 1.32;
+  text-align: center;
+}
+
+.compat-paper { background: #f2efec; color: #1a1a1a; }
+.compat-warm { background: #ece8e3; color: #1a1a1a; }
+.compat-steps { --stack-padding: 46px 44px; --stack-gap: 20px; }
+
+.compat-timeline {
+  padding-block: 4px 2px;
+  list-style: none;
+  color: #33302b;
+  font-size: 22px;
+  line-height: 1.26;
+}
+
+.compat-timeline li {
+  display: flex;
+  align-items: flex-start;
+  gap: 19px;
+}
+
+.compat-timeline li:not(:last-child) {
+  padding-bottom: 26px;
+  background: linear-gradient(#cbbfae, #cbbfae) 15px bottom / 1px 100% no-repeat;
+}
+
+.compat-timeline span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #c3b095;
+  border-radius: 50%;
+  background: #f2efec;
+  color: #8a7a63;
+  font: 600 15px var(--compat-display);
+  letter-spacing: .04em;
+}
+
+.compat-timeline p { padding-top: 3px; }
+
+.compat-proof { --stack-gap: 18px; }
+
+.compat-placeholder {
+  align-self: flex-start;
+  padding: 7px 11px;
+  border: 1px dashed #b4553f;
+  color: #b4553f;
+  font: 600 13px var(--compat-display);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.compat-counter {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 15px;
+  color: #33302b;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.24;
+  overflow-wrap: anywhere;
+}
+
+.compat-avatars {
+  --avatar-size: clamp(36px, calc(20vw - 28px), 58px);
+  display: flex;
+}
+
+.compat-avatars span {
+  display: grid;
+  place-items: center;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border: 2px solid #ece8e3;
+  border-radius: 50%;
+  background: #e4ded5;
+  color: #a79781;
+}
+
+.compat-avatars span + span { margin-inline-start: -14px; }
+
+.compat-review {
+  display: grid;
+  gap: 11px;
+  padding-top: 20px;
+  border-top: 1px solid #d6d0c8;
+}
+
+.compat-review-text {
+  min-height: 90px;
+  font: 400 25px/1.2 var(--compat-display);
+  letter-spacing: .02em;
+  overflow-wrap: anywhere;
+}
+
+.compat-reviewer { color: #8a7a63; font-size: 18px; font-weight: 600; }
+
+.compat-cta { --stack-padding: 34px 38px; --stack-gap: 12px; }
+
+.compat-cta .compat-buy {
+  border: 1px solid var(--goldsoft);
+  background: var(--page);
+  color: var(--gold);
+}
+
+.compat-cta p {
+  color: #857c70;
+  font: 600 14px var(--compat-display);
+  letter-spacing: .2em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.compat-chat { --stack-padding: 46px 40px; background: #1a1917; }
+
+.compat-kicker {
+  color: var(--goldsoft);
+  font: 600 13px var(--compat-display);
+  letter-spacing: .26em;
+  text-transform: uppercase;
+}
+
+.compat-messages { display: flex; flex-direction: column; gap: 10px; }
+
+.compat-messages p {
+  align-self: flex-start;
+  max-width: 84%;
+  padding: 12px 16px;
+  border: 1px solid #38352f;
+  border-radius: 18px 18px 18px 6px;
+  background: var(--chip);
+  font-size: 20px;
+  line-height: 1.26;
+}
+
+.compat-messages .compat-sent {
+  align-self: flex-end;
+  border: 0;
+  border-radius: 18px 18px 6px 18px;
+  background: var(--imsg);
+  color: #fff;
+}
+
+.compat-description { color: #5c564e; font-size: 21px; line-height: 1.32; }
+.compat-questions { --stack-gap: 14px; }
+.compat-questions .compat-kicker { color: #a08a63; letter-spacing: .24em; }
+.compat-questions .compat-description { font-size: 19px; line-height: 1.3; }
+
+.compat-quote {
+  min-height: 66px;
+  font: 400 27px/1.16 var(--compat-display);
+  letter-spacing: .02em;
+}
+
+.compat-footer { --stack-padding: 38px 44px; --stack-gap: 15px; }
+.compat-footer p { color: #6f6a64; font-size: 16px; line-height: 1.36; }
