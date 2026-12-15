@@ -60,7 +60,7 @@
   min-height: 0;
   object-fit: cover;
   object-position: 50% 38%;
-  filter: grayscale(1) contrast(1.05) brightness(.8);
+  filter: contrast(1.02) saturate(.96) brightness(.84);
 }
 
 .compat-art::after {
@@ -157,8 +157,8 @@
   text-align: center;
 }
 
-.compat-paper { background: #f2efec; color: #1a1a1a; }
-.compat-warm { background: #ece8e3; color: #1a1a1a; }
+.compat-paper { background: #f0edea; color: #1a1a1a; }
+.compat-warm { background: #f0edea; color: #1a1a1a; }
 .compat-steps { --stack-padding: 46px 44px; --stack-gap: 20px; }
 
 .compat-timeline {
@@ -188,7 +188,7 @@
   height: 32px;
   border: 1px solid #c3b095;
   border-radius: 50%;
-  background: #f2efec;
+  background: #f0edea;
   color: #8a7a63;
   font: 600 15px var(--compat-display);
   letter-spacing: .04em;
@@ -301,12 +301,16 @@
 }
 
 .compat-description { color: #5c564e; font-size: 21px; line-height: 1.32; }
-.compat-questions { --stack-gap: 14px; }
+.compat-questions { --stack-gap: 12px; }
 .compat-questions .compat-kicker { color: #a08a63; letter-spacing: .24em; }
 .compat-questions .compat-description { font-size: 19px; line-height: 1.3; }
 
+.compat-paper h2, .compat-warm h2, .compat-chat h2,
+.compat-paper .compat-kicker, .compat-warm .compat-kicker, .compat-chat .compat-kicker,
+.compat-questions .compat-quote, .compat-questions .compat-description { text-align: center; }
+
 .compat-quote {
-  min-height: 66px;
+  min-height: 0;
   font: 400 27px/1.16 var(--compat-display);
   letter-spacing: .02em;
 }
