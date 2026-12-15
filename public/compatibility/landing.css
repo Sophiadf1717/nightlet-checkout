@@ -336,8 +336,8 @@
 .compat-cta p,
 .compat-quote,
 .compat-questions .compat-description,
-.compat-hero-copy .compat-fineprint,
+.compat-hero-copy .compat-fineprint { text-wrap: balance; }
 
-
-.compat-cta p { max-width: 30ch; margin-inline: auto; }
+/* Die gesperrte Versalzeile unter den Buttons braucht die volle Breite. */
+.compat-cta p { max-width: none; margin-inline: auto; letter-spacing: .15em; }
 .compat-quote { max-width: 24ch; margin-inline: auto; }
